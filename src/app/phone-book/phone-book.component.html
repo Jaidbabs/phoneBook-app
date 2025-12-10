@@ -1,0 +1,31 @@
+<h1>Phone Book</h1>
+
+<form (ngSubmit)="saveContact()">
+    <input type="text" placeholder="Full Name" [(ngModel)]="fullName" name="fullName">
+
+    <input type="text" placeholder="Phone Number" [(ngModel)]="phone" name="phone">
+
+    <input type="email" placeholder="Email" [(ngModel)]="email" name="email">
+
+    <button type="button" (click)="saveContact()">Save</button>
+</form>
+
+<hr>
+
+<h2>Total Contacts: {{ contacts.length }}</h2>
+
+<table border="1" width="100%">
+    <tr>
+        <th>Full Name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Delete</th>
+    </tr>
+
+    <tr *ngFor="let c of contacts; let i = index">
+        <td>{{ c.fullName }}</td>
+        <td>{{ c.phone }}</td>
+        <td>{{ c.email}}</td>
+        <td><button (click)="deleteContact(i)">Delete</button></td>
+    </tr>
+</table>
